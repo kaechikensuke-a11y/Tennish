@@ -138,11 +138,10 @@ void MatchEndDirector::SwitchScene()
 	winner->SetPosition(WINNER_POS);
 	loser->SetPosition(LOSER_POS);
 
-	Quaternion rot;
-	rot.SetRotationYFromDirectionXZ(Vector3(0.0f, 0.0f, -1.0f));
-	winner->SetRotation(rot);
-	loser->SetRotation(rot);
-
 	/** カメラ */
 	m_camera->SetCamera(END_CAMERA_POS, END_CAMERA_TARGET);
+
+	/** カメラの方を向かせる */
+	winner->FaceTo(END_CAMERA_POS);
+	loser->FaceTo(END_CAMERA_POS);
 }
