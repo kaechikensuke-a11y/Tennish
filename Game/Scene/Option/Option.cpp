@@ -100,7 +100,7 @@ bool Option::Start()
 	}
 
 	/** 項目名の画像(横幅は文字数に合わせた仮の値) */
-	m_BGMFontRender.Init(BGM_PATH, FONT_W * 6.0f, FONT_H * 1.2f);
+	m_BGMFontRender.Init(BGM_PATH, FONT_W * 6.0f, FONT_H * 1.4f);
 	m_BGMFontRender.SetPosition(Vector3(LABEL_X, ROW_BGM_Y, 0.0f));
 	m_BGMFontRender.Update();
 

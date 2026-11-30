@@ -220,6 +220,7 @@ void Game::Update()
 	if (m_scoreManager->IsMatchOver())
 	{
 		m_state = GameState::en_MatchEnd;
+		m_scoreUI->SetScore(false);
 		m_matchEnd.Start(*m_scoreManager,m_player, m_enemy,m_ball,m_gameCamera);
 		return;
 	}

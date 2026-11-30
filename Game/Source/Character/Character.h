@@ -46,6 +46,7 @@ public:
 		m_tossTimer = 0.0f;/** 前のトスが上がる時間を初期化 */
 		m_animator.Reset();
 
+		m_isModelTarget = false;
 		/** 得点が決まった後体の向きを初期化する */
 		Vector3 facing(0.0f, 0.0f, m_serveDirZ);
 		m_rotation.SetRotationYFromDirectionXZ(facing);
@@ -54,7 +55,8 @@ public:
 	/** カメラ目線用 */
 	void FaceTo(const Vector3& targetPos)
 	{
-		
+		m_ModelTarget = targetPos;
+		m_isModelTarget = true;
 	}
 
 	/** 操作を止める/再開する */

@@ -91,6 +91,7 @@ void ScoreUI::Update()
 void ScoreUI::Render(RenderContext& rc)
 {
 	if (m_score == nullptr) return;
+	if (!m_visible) return;
 
 	m_board.Draw(rc);
 

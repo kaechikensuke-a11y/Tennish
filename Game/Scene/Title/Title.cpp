@@ -88,8 +88,8 @@ void Title::Update()
 	/** 十字キー・スティックで選択を動かす */
 	MoveSelect();
 
-	/** Bボタンで決定 */
-	if (g_pad[0]->IsTrigger(enButtonB))
+	/** Aボタンで決定 */
+	if (g_pad[0]->IsTrigger(enButtonA))
 	{
 		Decide();
 	}

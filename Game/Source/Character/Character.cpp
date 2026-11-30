@@ -157,6 +157,21 @@ void Character::Update()
 
 	/** 体の向きは常に相手コート側に固定 */
 	Vector3 facing(0.0f, 0.0f, m_serveDirZ);
+	
+	/** もし試合が終了したらカメラ目線にする */
+	if (m_isModelTarget)
+	{
+		facing = m_ModelTarget - m_position;
+		facing.y = 0.0f;
+		if (facing.Length() > 0.001f)
+		{
+			facing.Normalize();
+		}
+		else
+		{
+			facing.Set(0.0f, 0.0f, -1.0f);
+		}
+	}
 	m_rotation.SetRotationYFromDirectionXZ(facing);
 
 	/** サーブ */
