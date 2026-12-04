@@ -13,16 +13,20 @@ private:
 	/** 音量項目の種類(棒の行の番号としても使う) */
 	enum VolumeType
 	{
+		en_Master,
 		en_BGM,
 		en_SE,
+		en_Voice,
 		en_VolumeNum
 	};
 
 	/** 設定項目の種類 */
 	enum Item
 	{
+		en_ItemMaster,
 		en_ItemBGM,
 		en_ItemSE,
+		en_ItemVoice,
 		en_ItemVibration,
 		en_ItemBack,
 		en_ItemNum
@@ -53,8 +57,10 @@ private:
 	SpriteRender m_barGreen[en_VolumeNum][BAR_NUM];
 	SpriteRender m_barBlack[en_VolumeNum][BAR_NUM];
 	/** 文字の画像 */
+	SpriteRender m_MasterFontRender;
 	SpriteRender m_SEFontRender;
 	SpriteRender m_BGMFontRender;
+	SpriteRender m_VoiceFontRender;
 	SpriteRender m_vibrationRender;
 	SpriteRender m_ComeBackRender;
 	SpriteRender m_ComeBackBlackRender;
@@ -63,7 +69,7 @@ private:
 	SpriteRender m_switchOFF;
 
 	/** 今選んでいる項目 */
-	int  m_select = en_ItemBGM;
+	int  m_select = en_ItemMaster;
 	/** 「もどる」が決定されたか */
 	bool m_closed = false;
 	/** 開いた瞬間の入力を無視するためのフラグ */

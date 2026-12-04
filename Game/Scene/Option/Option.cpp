@@ -13,8 +13,10 @@ namespace
 	const char* BLACK_BAR_PATH = "Assets/Scene/Option/Bar.dds";
 
 	/** 文字のファイルパス */
+	const char* MASTER_PATH = "Assets/Scene/Option/MasterFont.dds";
 	const char* SE_PATH = "Assets/Scene/Option/SEFont.dds";
 	const char* BGM_PATH = "Assets/Scene/Option/BGMFont.dds";
+	const char* VOICE_PATH = "Assets/Scene/Option/VoiceFont.dds";
 	const char* VIBRATION_PATH = "Assets/Scene/Option/vibrationFont.dds";
 	const char* COMEBACK_PATH = "Assets/Scene/Option/ComeBack.dds";
 	const char* COMEBACKBLACK_PATH = "Assets/Scene/Option/ComeBackBlack.dds";
@@ -46,13 +48,15 @@ namespace
 	constexpr float BAR_SPACING =   85.0f;
 
 	/** 画像のポジション */
-	constexpr float ROW_BGM_Y = 260.0f;
-	constexpr float ROW_SE_Y = 90.0f;
-	constexpr float ROW_VIBRATION_Y = -80.0f;
-	constexpr float ROW_COMEBACK_Y = -300.0f;
+	constexpr float ROW_MASTER_Y = 330.0f;
+	constexpr float ROW_BGM_Y = 200.0f;
+	constexpr float ROW_SE_Y = 70.0f;
+	constexpr float ROW_VOICE_Y = -60.0f;
+	constexpr float ROW_VIBRATION_Y = -190.0f;
+	constexpr float ROW_COMEBACK_Y = -330.0f;
 
 	/** 音量の行ごとのY座標を、番号で取り出せるようにする */
-	constexpr float VOLUME_ROW_Y[2] = { ROW_BGM_Y, ROW_SE_Y };
+	constexpr float VOLUME_ROW_Y[4] = { ROW_MASTER_Y, ROW_BGM_Y, ROW_SE_Y, ROW_VOICE_Y };
 
 	/** 項目名の画像のX座標 */
 	constexpr float LABEL_X = -560.0f;
@@ -100,6 +104,10 @@ bool Option::Start()
 	}
 
 	/** 項目名の画像(横幅は文字数に合わせた仮の値) */
+	m_MasterFontRender.Init(MASTER_PATH, FONT_W * 6.0f, FONT_H * 1.2f);
+	m_MasterFontRender.SetPosition(Vector3(LABEL_X + 20.0f, ROW_MASTER_Y, 0.0f));
+	m_MasterFontRender.Update();
+
 	m_BGMFontRender.Init(BGM_PATH, FONT_W * 6.0f, FONT_H * 1.4f);
 	m_BGMFontRender.SetPosition(Vector3(LABEL_X, ROW_BGM_Y, 0.0f));
 	m_BGMFontRender.Update();
@@ -108,7 +116,11 @@ bool Option::Start()
 	m_SEFontRender.SetPosition(Vector3(LABEL_X, ROW_SE_Y, 0.0f));
 	m_SEFontRender.Update();
 
-	m_vibrationRender.Init(VIBRATION_PATH, FONT_W * 10.0f, FONT_H);
+	m_VoiceFontRender.Init(VOICE_PATH, FONT_W * 6.0f, FONT_H * 1.2f);
+	m_VoiceFontRender.SetPosition(Vector3(LABEL_X, ROW_VOICE_Y, 0.0f));
+	m_VoiceFontRender.Update();
+
+	m_vibrationRender.Init(VIBRATION_PATH, FONT_W * 12.0f, FONT_H * 2.0f);
 	m_vibrationRender.SetPosition(Vector3(LABEL_X + 30.0f, ROW_VIBRATION_Y, 0.0f));
 	m_vibrationRender.Update();
 
@@ -229,27 +241,61 @@ void Option::ChangeValue()
 void Option::AddVolume(int volumeType, int dir)
 {
 	SetteiManager* setting = SetteiManager::GetInstance();
+	SoundManager* sound = SoundManager::GetInstance();
 
-	if (volumeType == en_BGM)
+	switch (volumeType)
 	{
-		const int old = setting->GetBGMLevel();
-		setting->SetBGMLevel(old + dir);
+		case en_Master:
+	    {
+			const int old = setting->GetMasterLevel();
+			setting->SetMasterLevel(old + dir);
 
-		/** 値が変わったときだけ、再生中のBGMに反映する */
-		if (setting->GetBGMLevel() != old)
-		{
-			SoundManager::GetInstance()->UpdateBGMVolume();
+			if (setting->GetMasterLevel() != old)
+			{
+				/** マスターは、再生中のBGMとボイスに即反映する */
+				sound->UpdateBGMVolume();
+				sound->UpdateVoiceVolume();
+				/** 新しい音量で確認用のSEを鳴らす */
+				sound->PlaySE(SEType::en_SelectSE);
+			}
+			break;
 		}
-	}
-	else
-	{
-		const int old = setting->GetSELevel();
-		setting->SetSELevel(old + dir);
-
-		/** 値が変わったときだけ、新しい音量で確認用のSEを鳴らす */
-		if (setting->GetSELevel() != old)
+		case en_BGM:
 		{
-			SoundManager::GetInstance()->PlaySE(SEType::en_SelectSE);
+			const int old = setting->GetBGMLevel();
+			setting->SetBGMLevel(old + dir);
+
+			if (setting->GetBGMLevel() != old)
+			{
+				sound->UpdateBGMVolume();
+			}
+			break;
+		}
+		case en_SE:
+		{
+			const int old = setting->GetSELevel();
+			setting->SetSELevel(old + dir);
+
+			if (setting->GetSELevel() != old)
+			{
+				sound->PlaySE(SEType::en_SelectSE);
+			}
+			break;
+		}
+		case en_Voice:
+		{
+			const int old = setting->GetVoiceLevel();
+			setting->SetVoiceLevel(old + dir);
+
+			if (setting->GetVoiceLevel() != old)
+			{
+				sound->UpdateVoiceVolume();
+				/** 素材ができるまでの代用。できたら PlayVoice に差し替える
+				 *  (SE音量ではなくボイス音量で確認できるようになる)
+				 */
+				sound->PlaySE(SEType::en_SelectSE);
+			}
+			break;
 		}
 	}
 }
@@ -275,10 +321,10 @@ void Option::Vibrate()
 
 void Option::UpdateSelectView()
 {
-	/** 項目名の画像を、並びの順(en_ItemBGM, en_ItemSE, en_ItemVibration)で扱う */
-	SpriteRender* labels[3] = { &m_BGMFontRender, &m_SEFontRender, &m_vibrationRender };
+	/** 項目名の画像を、並びの順 */
+	SpriteRender* labels[5] = { &m_MasterFontRender, &m_BGMFontRender, &m_SEFontRender,&m_VoiceFontRender ,&m_vibrationRender };
 
-	for (int i = 0; i < 3; i++)
+	for (int i = 0; i < 5; i++)
 	{
 		const bool sel = (m_select == i);
 		const float s = sel ? SELECT_SCALE : 1.0f;
@@ -311,8 +357,10 @@ void Option::UpdateSelectView()
 		m_ComeBackRender.SetScale(Vector3(s, s, 1.0f));
 		m_ComeBackRender.Update();
 
+		/** 選んでいるときは暗い画像を透明にして、元の明るさで見せる */
+		const float darkAlpha = sel ? 0.0f : BACK_DARK_ALPHA;
 		m_ComeBackBlackRender.SetScale(Vector3(s, s, 1.0f));
-		m_ComeBackBlackRender.SetMulColor(Vector4(1.0f, 1.0f, 1.0f, BACK_DARK_ALPHA));
+		m_ComeBackBlackRender.SetMulColor(Vector4(1.0f, 1.0f, 1.0f, darkAlpha));
 		m_ComeBackBlackRender.Update();
 	}
 }
@@ -326,8 +374,10 @@ void Option::Render(RenderContext& rc)
 	/** 今の設定値(点灯させる本数) */
 	const int levels[en_VolumeNum] =
 	{
+		setting->GetMasterLevel(),
 		setting->GetBGMLevel(),
-		setting->GetSELevel()
+		setting->GetSELevel(),
+		setting->GetVoiceLevel()
 	};
 
 	for (int row = 0; row < en_VolumeNum; row++)
@@ -346,10 +396,13 @@ void Option::Render(RenderContext& rc)
 		}
 	}
 
+	m_MasterFontRender.Draw(rc);
 	m_BGMFontRender.Draw(rc);
 	m_SEFontRender.Draw(rc);
+	m_VoiceFontRender.Draw(rc);
 	m_vibrationRender.Draw(rc);
 	m_ComeBackRender.Draw(rc);
+	m_ComeBackBlackRender.Draw(rc);
 
 	/** バイブレーションの設定に合わせて、ONかOFFのどちらか一方を描く */
 	if (setting->IsVibration())
