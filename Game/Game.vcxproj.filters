@@ -67,6 +67,9 @@
     <Filter Include="Effect">
       <UniqueIdentifier>{c436015e-b13f-4993-89dd-65215d2e9f29}</UniqueIdentifier>
     </Filter>
+    <Filter Include="SoundManager\Voice">
+      <UniqueIdentifier>{c9c74b13-6d5c-4fde-9a63-0a0e2245276e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stdafx.cpp" />
@@ -150,6 +153,9 @@
     <ClCompile Include="Effect\EffectManager.cpp">
       <Filter>Effect</Filter>
     </ClCompile>
+    <ClCompile Include="SoundManager\Voice\Voice.cpp">
+      <Filter>SoundManager\Voice</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="stdafx.h" />
@@ -231,6 +237,9 @@
     </ClInclude>
     <ClInclude Include="Effect\EffectManager.h">
       <Filter>Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundManager\Voice\Voice.h">
+      <Filter>SoundManager\Voice</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

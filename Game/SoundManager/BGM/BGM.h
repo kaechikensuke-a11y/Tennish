@@ -8,6 +8,8 @@ public:
 	void ApplyVolume();
 
 private:
+	/** 基本音量に、BGMとマスターの音量の倍率をかけた最終倍率を返す。 */
+	float CalcFinalVolume() const;
 	SoundSource* m_source = nullptr;   // BGM は常に1つだけ持つ
 
 	/** 再生時に指定された */
