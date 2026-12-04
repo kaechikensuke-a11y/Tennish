@@ -240,6 +240,7 @@
     <ClCompile Include="SoundManager\BGM\BGM.cpp" />
     <ClCompile Include="SoundManager\SE\SE.cpp" />
     <ClCompile Include="SoundManager\SoundManager.cpp" />
+    <ClCompile Include="SoundManager\Voice\Voice.cpp" />
     <ClCompile Include="Source\Character\Character.cpp" />
     <ClCompile Include="Source\Character\CharacterAnimator.cpp" />
     <ClCompile Include="Source\Character\Enemy\Enemy.cpp" />
@@ -274,6 +275,7 @@
     <ClInclude Include="SoundManager\BGM\BGM.h" />
     <ClInclude Include="SoundManager\SE\SE.h" />
     <ClInclude Include="SoundManager\SoundManager.h" />
+    <ClInclude Include="SoundManager\Voice\Voice.h" />
     <ClInclude Include="Source\Character\Character.h" />
     <ClInclude Include="Source\Character\CharacterAnimator.h" />
     <ClInclude Include="Source\Character\Enemy\Enemy.h" />

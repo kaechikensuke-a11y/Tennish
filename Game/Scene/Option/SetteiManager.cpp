@@ -20,6 +20,11 @@ bool SetteiManager::Start()
 	return true;
 }
 
+void SetteiManager::SetMasterLevel(int level)
+{
+	m_masterLevel = ClampLevel(level);
+}
+
 void SetteiManager::SetBGMLevel(int level)
 {
 	/** クラス外から値が変更されても保存するようにする */
@@ -29,6 +34,11 @@ void SetteiManager::SetBGMLevel(int level)
 void SetteiManager::SetSELevel(int level)
 {
 	m_seLevel = ClampLevel(level);
+}
+
+void SetteiManager::SetVoiceLevel(int level)
+{
+	m_voiceLevel = ClampLevel(level);
 }
 
 void SetteiManager::Vibrate(float duration, float power) const
