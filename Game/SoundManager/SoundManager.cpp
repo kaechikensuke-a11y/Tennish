@@ -4,6 +4,18 @@
 #include "BGM/BGM.h"
 #include "Voice/Voice.h"
 
+namespace
+{
+	/** ポイントに対するボイス */
+	const VoiceType POINT_VOICE[4] =
+	{
+		VoiceType::en_Love,
+		VoiceType::en_Fifteen,
+		VoiceType::en_Thity,
+		VoiceType::en_Forty
+	};
+}
+
 SoundManager* SoundManager::m_instance = nullptr;
 
 bool SoundManager::Start()
@@ -18,6 +30,7 @@ bool SoundManager::Start()
 	m_se->Register((int)SEType::en_ShotSE, "Assets/Sound/SE/ShotSE.wav");
 	m_se->Register((int)SEType::en_DecideSE, "Assets/Sound/SE/DecideSE.wav");
 	m_se->Register((int)SEType::en_SelectSE, "Assets/Sound/SE/SelectSE.wav");
+	m_se->Register((int)SEType::en_FinishSE, "Assets/Sound/SE/FinishSE.wav");
 
 	/* BGMを登録する
 	 * SEtypeの一番後ろから番号を登録する
@@ -27,7 +40,7 @@ bool SoundManager::Start()
 
 	/** Voiceを登録する */
 	m_voice->Register(ToVoiceNo(VoiceType::en_Love),      "Assets/Sound/Voice/love.wav");
-	m_voice->Register(ToVoiceNo(VoiceType::en_Fiftenn),   "Assets/Sound/Voice/fiftenn.wav");
+	m_voice->Register(ToVoiceNo(VoiceType::en_Fifteen),   "Assets/Sound/Voice/fifteen.wav");
 	m_voice->Register(ToVoiceNo(VoiceType::en_Thity),     "Assets/Sound/Voice/thity.wav");
 	m_voice->Register(ToVoiceNo(VoiceType::en_Forty),     "Assets/Sound/Voice/forty.wav");
 	m_voice->Register(ToVoiceNo(VoiceType::en_All),       "Assets/Sound/Voice/all.wav");
@@ -86,6 +99,26 @@ void SoundManager::PlayVoice(VoiceType first, VoiceType second, float volume)
 	m_voice->Play(ToVoiceNo(first), secondNo, volume);
 }
 
+void SoundManager::PlayVoiceList(std::initializer_list<VoiceType> list,VoiceMode mode, float volume)
+{
+	if (mode == VoiceMode::en_Interrupt)
+	{
+		/** 鳴っているコールとキューを止めて、新しい音量で始める */
+		m_voice->Stop();
+		m_voice->SetBaseVolume(volume);
+	}
+
+	for (VoiceType type : list)
+	{
+		/** en_Noneは飛ばす */
+		if (type == VoiceType::en_None)
+		{
+			continue;
+		}
+		m_voice->Add(ToVoiceNo(type));
+	}
+}
+
 void SoundManager::StopVoice()
 {
 	m_voice->Stop();
@@ -94,4 +127,69 @@ void SoundManager::StopVoice()
 void SoundManager::UpdateVoiceVolume()
 {
 	m_voice->ApplyVolume();
+}
+
+VoiceType SoundManager::PointToVoice(PointView view)
+{
+	const int index = (int)view;
+
+	if (index < 0 || index >(int)PointView::en_40)
+	{
+		return VoiceType::en_None;
+	}
+	return POINT_VOICE[index];
+}
+
+void SoundManager::PlayScoreCall(PointView server, PointView receiver)
+{
+	/** DeuceやAdvなど */
+	if (server == PointView::en_Deuce)
+	{
+		PlayVoiceList({ VoiceType::en_Deuce }, VoiceMode::en_Queue);
+		return;
+	}
+
+	/** Adv */
+	if (server == PointView::en_Adv)
+	{
+		PlayVoiceList({ VoiceType::en_Adv, VoiceType::en_Server }, VoiceMode::en_Queue);
+		return;
+	}
+
+	if (receiver == PointView::en_Adv)
+	{
+		PlayVoiceList({ VoiceType::en_Adv, VoiceType::en_Receiver }, VoiceMode::en_Queue);
+		return;
+	}
+
+	/** 同点の場合(Deuce)は省く */
+	if (server == receiver)
+	{
+		PlayVoiceList({ PointToVoice(server), VoiceType::en_All }, VoiceMode::en_Queue);
+		return;
+	}
+
+	/** それ以外はサーバー側、レシーバー側の順 */
+	PlayVoiceList({ PointToVoice(server),PointToVoice(receiver) }, VoiceMode::en_Queue);
+
+}
+
+void SoundManager::PlayOut()
+{
+	PlayVoiceList({ VoiceType::en_Out }, VoiceMode::en_Queue);
+}
+
+void SoundManager::PlayFinish()
+{
+	PlayVoiceList({ VoiceType::en_Finish }, VoiceMode::en_Queue);
+}
+
+void SoundManager::PlayTime()
+{
+	PlayVoiceList({ VoiceType::en_Time }, VoiceMode::en_Interrupt);
+}
+
+void SoundManager::PlayPlay()
+{
+	PlayVoiceList({ VoiceType::en_Play }, VoiceMode::en_Interrupt);
 }

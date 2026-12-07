@@ -16,11 +16,6 @@ void Voice::Register(int no, const char* filePath)
 	const float seconds = (float)waveFile->GetSize()
 		/ (float)waveFile->GetFormat()->nAvgBytesPerSec;
 
-	/** 確認用。素材ができたら、Audacityで見た長さと比べてください */
-	char log[128];
-	sprintf_s(log, "Voice %d : %.3f sec\n", no, seconds);
-	OutputDebugStringA(log);
-
 	m_durations[no] = seconds;
 }
 
@@ -29,19 +24,33 @@ void Voice::Play(int first, int second, float volume)
 	/** 前のコールを止める */
 	Stop();
 
-	/** 素材が未登録なら早期リターン */
-	if (!IsRegistered(first))
+	m_baseVolume = volume;
+	Add(first);
+	if (second >= 0)
+	{
+		Add(second);
+	}
+}
+
+void Voice::Add(int no)
+{
+	/** 素材が未登録なら何もしない */
+	if (!IsRegistered(no))
+	{
+		return;
+	}
+	if (m_queue.size() >= QUEUE_MAX)
 	{
 		return;
 	}
 
-	m_baseVolume = volume;
-	m_queue[0] = first;
-	m_queue[1] = second;
+	m_queue.push_back(no);
 
-	/** 1つめを鳴らし、次に鳴らす位置を２つめにする */
-	PlayOne(m_queue[0]);
-	m_nextIndex = 1;
+	/** 何もなっていない場合はすぐに鳴らす */
+	if (m_source == nullptr)
+	{
+		PlayNext();
+	}
 }
 
 void Voice::Stop()
@@ -52,37 +61,45 @@ void Voice::Stop()
 		m_source = nullptr;
 	}
 
-	m_queue[0] = -1;
-	m_queue[1] = -1;
-	m_nextIndex = QUEUE_MAX;
+	m_queue.clear();
 	m_timer = 0.0f;
+	m_currentDuration = 0.0f;
 }
 
 void Voice::Update()
 {
-	if (m_source == nullptr)
+	if (m_source != nullptr)
 	{
-		return;
+		/** 再生時間 */
+		m_timer += g_gameTime->GetFrameDeltaTime();
+
+		/** まだなっている場合は何もしない */
+		if (m_timer < m_currentDuration)
+		{
+			return;
+		}
+
+		/** 鳴り終わったので片づける */
+		DeleteGO(m_source);
+		m_source = nullptr;
 	}
-
-	/** 再生時間 */
-	m_timer += g_gameTime->GetFrameDeltaTime();
-
-	/** まだなっている場合は何もしない */
-	if (m_timer < m_currentDuration)
-	{
-		return;
-	}
-
-	/** 鳴り終わったので片づける */
-	DeleteGO(m_source);
-	m_source = nullptr;
 
 	/** 次があれば鳴らす */
-	if (m_nextIndex < QUEUE_MAX && m_queue[m_nextIndex] >= 0 && IsRegistered(m_queue[m_nextIndex]))
+	PlayNext();
+}
+
+void Voice::PlayNext()
+{
+	while (!m_queue.empty())
 	{
-		PlayOne(m_queue[m_nextIndex]);
-		m_nextIndex++;
+		const int no = m_queue.front();
+		m_queue.pop_front();
+
+		if (IsRegistered(no))
+		{
+			PlayOne(no);
+			return;
+		}
 	}
 }
 
@@ -100,6 +117,9 @@ void Voice::PlayOne(int no)
 	/** 登録された長さを調べる。なければ仮の長さを使う */
 	auto it = m_durations.find(no);
 	m_currentDuration = (it != m_durations.end()) ? it->second : DEFAULT_SECONDS;
+	
+	/** 余白の分だけ早めに次へ進む。短くしすぎないよう下限を持たせる */
+	m_currentDuration = (std::max)(m_currentDuration - TAIL_TRIM, 0.1f);
 	m_timer = 0.0f;
 
 	m_source = NewGO<SoundSource>(0);

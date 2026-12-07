@@ -13,6 +13,7 @@
 #include "Scene/Option/Option.h"
 #include "Scene/Pause/PauseState.h"
 #include "nature/SkyCube.h"
+#include "SoundManager/SoundManager.h"
 
 namespace
 {
@@ -76,7 +77,7 @@ bool Game::Start()
 
 	/** スコア管理と表示 */
 	MatchSettings ms;
-	ms.gamesToWin = 2;
+	ms.gamesToWin = 1;
 	m_scoreManager = std::make_unique<ScoreManager>(ms);
 
 	m_scoreUI = NewGO<ScoreUI>(0, "scoreui");
@@ -88,6 +89,25 @@ bool Game::Start()
 
 void Game::Update()
 {
+	// Yボタン: 順番待ち。連打すると、前のコールが終わってから次が鳴る
+	if (g_pad[0]->IsTrigger(enButtonY))
+	{
+		SoundManager::GetInstance()->PlayScoreCall(PointView::en_Deuce, PointView::en_Deuce);
+	}
+
+	// Xボタン: 割り込み。鳴っているコールが途中で切れて、すぐ鳴る
+	if (g_pad[0]->IsTrigger(enButtonX))
+	{
+		SoundManager::GetInstance()->PlayScoreCall(PointView::en_0, PointView::en_30);
+	}
+
+	// Bボタン: 3個以上の連続
+	if (g_pad[0]->IsTrigger(enButtonB))
+	{
+		SoundManager::GetInstance()->PlayTime();
+		SoundManager::GetInstance()->PlayScoreCall(PointView::en_Adv, PointView::en_40);
+	}
+
 	if (m_ball == nullptr) return;
 
 	/** 再開待ちのフレームを1つ進める */

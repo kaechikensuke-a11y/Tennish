@@ -1,4 +1,5 @@
 #pragma once
+#include "Source/Score/ScoreManager.h"
 
 class SE;
 class BGM;
@@ -10,6 +11,7 @@ enum class SEType
 	en_ShotSE,
 	en_DecideSE,
 	en_SelectSE,
+	en_FinishSE,
 	en_NumSE
 };
 
@@ -24,7 +26,7 @@ enum class VoiceType
 {
 	en_None = -1,
 	en_Love,
-	en_Fiftenn,
+	en_Fifteen,
 	en_Thity,
 	en_Forty,
 	en_All,
@@ -39,6 +41,12 @@ enum class VoiceType
 	en_MatchPoint,
 	en_Finish,
 	en_Num
+};
+
+enum class VoiceMode
+{
+	en_Interrupt,//鳴っているコールを止めて、すぐ鳴らす
+	en_Queue     //鳴っているコールが終わってから鳴らす
 };
 
 class SoundManager : public IGameObject
@@ -61,6 +69,19 @@ public:
 
 	/** ボイスを鳴らす */
 	void PlayVoice(VoiceType first, VoiceType second = VoiceType::en_None, float volume = 1.0f);
+
+	/** ボイスをリスト順に鳴らす */
+	void PlayVoiceList(std::initializer_list<VoiceType> list, VoiceMode mode = VoiceMode::en_Queue, float volume = 1.0f);
+	
+	/** 得点のコール */
+	void PlayScoreCall(PointView server, PointView receiver);
+
+	/** 各場面のコール */
+	void PlayOut();      /** ライン外に打ち返したとき */
+	void PlayFinish();   /**         試合終了         */
+	void PlayTime();     /**    ポーズを開いたとき    */
+	void PlayPlay();     /**   ポーズから戻ったとき   */
+
 	void StopVoice();
 
 	/** 再生中のボイスの音量を、い目の設定値で更新する(設定画面から) */
@@ -70,6 +91,8 @@ private:
 	static int ToVoiceNo(VoiceType type);
 
 	static SoundManager* m_instance;
+
+	static VoiceType PointToVoice(PointView view);
 
 	SE* m_se = nullptr;
 	BGM* m_bgm = nullptr;
