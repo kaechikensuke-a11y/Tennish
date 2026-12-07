@@ -2,6 +2,7 @@
 #include <cmath>
 #include "MatchResultUI.h"
 #include "ResultMenu.h"
+#include "SoundManager/SoundManager.h"
 
 namespace
 {
@@ -157,6 +158,8 @@ bool MatchResultUI::Start()
 	m_aPrompt.SetPosition(A_BUTTON_POS);
 	m_aPrompt.SetMulColor(Vector4(1.0f, 1.0f, 1.0f, 0.0f));
 	m_aPrompt.Update();
+
+	SoundManager::GetInstance()->PlaySE(SEType::en_FinishSE);
 
 	return true;
 }
