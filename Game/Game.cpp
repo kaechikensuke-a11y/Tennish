@@ -89,24 +89,6 @@ bool Game::Start()
 
 void Game::Update()
 {
-	// Yボタン: 順番待ち。連打すると、前のコールが終わってから次が鳴る
-	if (g_pad[0]->IsTrigger(enButtonY))
-	{
-		SoundManager::GetInstance()->PlayScoreCall(PointView::en_Deuce, PointView::en_Deuce);
-	}
-
-	// Xボタン: 割り込み。鳴っているコールが途中で切れて、すぐ鳴る
-	if (g_pad[0]->IsTrigger(enButtonX))
-	{
-		SoundManager::GetInstance()->PlayScoreCall(PointView::en_0, PointView::en_30);
-	}
-
-	// Bボタン: 3個以上の連続
-	if (g_pad[0]->IsTrigger(enButtonB))
-	{
-		SoundManager::GetInstance()->PlayTime();
-		SoundManager::GetInstance()->PlayScoreCall(PointView::en_Adv, PointView::en_40);
-	}
 
 	if (m_ball == nullptr) return;
 
@@ -232,7 +214,7 @@ void Game::Update()
 
 			/** 勝者に点を加える */
 			int winner = (r.winner == m_player) ? ScoreManager::PLAYER : ScoreManager::ENEMY;
-			m_scoreManager->AddPoint(winner);
+			OnPointScored(winner, r.reason);
 		}
 	}
 
@@ -268,6 +250,40 @@ Vector3 Game::CalcServerPos(bool isPlayer) const
 		return Vector3(CourtConst::COURT_CENTER_X + side * SERVE_OFFSET_X, 0.0f, z);
 }
 
+void Game::OnPointScored(int winner, PointReason reason)
+{
+	SoundManager* sound = SoundManager::GetInstance();
+
+	/** 加点して、ゲームや試合が決まったか受け取り */
+	const ScoreEvent event = m_scoreManager->AddPoint(winner);
+
+	/** ライン外に打ち返したときは、先に「アウト」をいう */
+	if (reason == PointReason::en_Out)
+	{
+		sound->PlayOut();
+	}
+
+	switch (event)
+	{
+		case ScoreEvent::en_Point:
+		{
+			/** サーバー側の得点を先に言う */
+			const int server = m_scoreManager->GetServer();
+			const int receiver = 1 - server;
+			sound->PlayScoreCall(m_scoreManager->GetPointView(server), m_scoreManager->GetPointView(receiver));
+			break;
+		}
+		case ScoreEvent::en_Game:
+		{
+			/** ゲームが決まると得点が初期化されるためボイスは流さないようにする */
+			break;
+		case ScoreEvent::en_Match:
+			sound->PlayFinish();
+			break;
+		}
+	}
+}
+
 void Game::StartNextPoint()
 {
 	/** サーブ権を交代 */
@@ -300,6 +316,9 @@ void Game::OpenPause()
 	PauseState::Pause();
 	m_pauseMenu = NewGO<PauseMenu>(1, "pausemenu");
 	m_state = GameState::en_Pause;
+
+	/** ポーズを開いたときの「タイム」 */
+	SoundManager::GetInstance()->PlayTime();
 }
 
 void Game::UpdatePause()
@@ -334,6 +353,10 @@ void Game::UpdatePause()
 		/** ゲームに戻る */
 		PauseState::Resume();
 		m_state = GameState::en_Playing;
+
+		/** 試合に戻ったときの「プレイ」 */
+		SoundManager::GetInstance()->PlayPlay();
+
 		break;
 
 	case PauseMenu::en_Option:

@@ -39,6 +39,9 @@ private:
 
 	void StartNextPoint();
 
+	/** ポイントが決まったときの処理(加点とボイスをまとめる) */
+	void OnPointScored(int winner, PointReason reason);
+
 	/** ポーズ画面を開く */
 	void OpenPause();
 
