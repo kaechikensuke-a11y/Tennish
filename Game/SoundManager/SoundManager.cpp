@@ -31,12 +31,13 @@ bool SoundManager::Start()
 	m_se->Register((int)SEType::en_DecideSE, "Assets/Sound/SE/DecideSE.wav");
 	m_se->Register((int)SEType::en_SelectSE, "Assets/Sound/SE/SelectSE.wav");
 	m_se->Register((int)SEType::en_FinishSE, "Assets/Sound/SE/FinishSE.wav");
+	m_se->Register((int)SEType::en_ApplauseSE, "Assets/Sound/SE/ApplauseSE.wav");
 
 	/* BGMを登録する
 	 * SEtypeの一番後ろから番号を登録する
 	 */
-	m_bgm->Register((int)SEType::en_NumSE + (int)BGMType::en_TitleBGM,
-		"Assets/Sound/BGM/TitleBGM.wav");
+	m_bgm->Register((int)SEType::en_NumSE + (int)BGMType::en_TitleBGM,"Assets/Sound/BGM/TitleBGM.wav");
+	m_bgm->Register((int)SEType::en_NumSE + (int)BGMType::en_ResultBGM,"Assets/Sound/BGM/ResultBGM.wav");
 
 	/** Voiceを登録する */
 	m_voice->Register(ToVoiceNo(VoiceType::en_Love),      "Assets/Sound/Voice/love.wav");

@@ -12,6 +12,7 @@ enum class SEType
 	en_DecideSE,
 	en_SelectSE,
 	en_FinishSE,
+	en_ApplauseSE,
 	en_NumSE
 };
 
@@ -19,6 +20,7 @@ enum class SEType
 enum class BGMType
 {
 	en_TitleBGM,
+	en_ResultBGM,
 	en_NumBGM
 };
 

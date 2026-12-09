@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "ResultMenu.h"
+#include "SoundManager/SoundManager.h"
 
 namespace
 {
@@ -80,10 +81,24 @@ void ResultMenu::Update()
 	/** 決定後は入力を受け付けない */
 	if (m_decided != -1) return;
 
-	if (g_pad[0]->IsTrigger(enButtonDown)) m_index = (m_index + 1) % MENU_NUM;
-	if (g_pad[0]->IsTrigger(enButtonUp))   m_index = (m_index + MENU_NUM - 1) % MENU_NUM;
+	if (g_pad[0]->IsTrigger(enButtonDown))
+	{
+		m_index = (m_index + 1) % MENU_NUM;
+		SoundManager::GetInstance()->PlaySE(SEType::en_SelectSE);
+	}
+	if (g_pad[0]->IsTrigger(enButtonUp))
+	{
+		m_index = (m_index + MENU_NUM - 1) % MENU_NUM;
+		SoundManager::GetInstance()->PlaySE(SEType::en_SelectSE);
+	}
 
-	if (g_pad[0]->IsTrigger(enButtonA)) m_decided = m_index;
+	if (g_pad[0]->IsTrigger(enButtonA))
+	{
+		m_decided = m_index;
+		SoundManager::GetInstance()->PlaySE(SEType::en_DecideSE);
+
+	}
+
 	if (g_pad[0]->IsTrigger(enButtonB)) m_closed = true;
 }
 
