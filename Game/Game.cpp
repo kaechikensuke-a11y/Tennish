@@ -95,44 +95,6 @@ void Game::Update()
 	/** 再開待ちのフレームを1つ進める */
 	PauseState::Tick();
 
-	wchar_t text[512];
-	const Vector3& pp = m_player->GetPosition();
-	const Vector3& bp = m_ball->GetPosition();
-
-	const Character* lh = m_ball->GetLastHitPlayer();
-	const wchar_t* who = (lh == m_player) ? L"Player" : (lh == m_enemy) ? L"Enemy" : L"None";
-	const Vector3& fb = m_ball->GetFirstBouncePos();
-
-	const wchar_t* winnerName = L"-";
-	if (m_pointResult.winner == m_player) winnerName = L"Player";
-	else if (m_pointResult.winner == m_enemy) winnerName = L"Enemy";
-
-	const wchar_t* reasonName = L"None";
-	switch (m_pointResult.reason)
-	{
-	case PointReason::en_Out:       reasonName = L"Out"; break;
-	case PointReason::en_Net:       reasonName = L"Net"; break;
-	case PointReason::en_OwnCourt:  reasonName = L"OwnCourt"; break;
-	case PointReason::en_TwoBounce: reasonName = L"TwoBounce"; break;
-	default: break;
-	}
-
-	wchar_t scoreText[128];
-	swprintf_s(scoreText, L"Score %hs-%hs  Games %d-%d  Server:%d",
-		m_scoreManager->GetPointText(ScoreManager::PLAYER),
-		m_scoreManager->GetPointText(ScoreManager::ENEMY),
-		m_scoreManager->GetGames(ScoreManager::PLAYER),
-		m_scoreManager->GetGames(ScoreManager::ENEMY),
-		m_scoreManager->GetServer());
-	swprintf_s(text,
-		L"Player X:%.0f Z:%.0f\nBall X:%.0f Y:%.0f Z:%.0f\nLastHitter:%s Serve:%d\nBounce:%d X:%.0f Z:%.0f\nNetHit:%d Crossed:%d\nWinner:%s Reason:%s\n%s",
-		pp.x, pp.z, bp.x, bp.y, bp.z,
-		who, m_ball->IsServe() ? 1 : 0,
-		m_ball->IsHasBounced() ? 1 : 0, fb.x, fb.z,
-		m_ball->IsHitNet() ? 1 : 0, m_ball->HasCrossedNet() ? 1 : 0,
-		winnerName, reasonName, scoreText);
-	m_debugFont.SetText(text);
-
 	/** ポーズ中は、ポイント判定やタイマーを動かさずここで終わる */
 	if (m_state == GameState::en_Pause || m_state == GameState::en_PauseOption)
 	{
@@ -157,6 +119,7 @@ void Game::Update()
 			if (m_matchEnd.GetDecided() == 0)
 			{
 				/** リトライ */
+				SoundManager::GetInstance()->StopBGM();
 				NewGO<Game>(0, "game");
 			}
 			else
@@ -256,6 +219,9 @@ void Game::OnPointScored(int winner, PointReason reason)
 
 	/** 加点して、ゲームや試合が決まったか受け取り */
 	const ScoreEvent event = m_scoreManager->AddPoint(winner);
+
+	/** 拍手SE */
+	sound->PlaySE(SEType::en_ApplauseSE);
 
 	/** ライン外に打ち返したときは、先に「アウト」をいう */
 	if (reason == PointReason::en_Out)

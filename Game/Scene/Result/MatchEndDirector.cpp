@@ -5,6 +5,7 @@
 #include "Source/Score/ScoreManager.h"
 #include "Ball/Ball.h"
 #include "GameCamera/GameCamera.h"
+#include "SoundManager/SoundManager.h"
 
 namespace
 {
@@ -43,6 +44,8 @@ void MatchEndDirector::Start(const ScoreManager& score,Character* player, Charac
 
 	/** フェードを開始するクラス */
 	m_fade = NewGO<FadeScreen>(10, "fadescreen");
+
+	
 }
 
 void MatchEndDirector::Update()
@@ -144,4 +147,6 @@ void MatchEndDirector::SwitchScene()
 	/** カメラの方を向かせる */
 	winner->FaceTo(END_CAMERA_POS);
 	loser->FaceTo(END_CAMERA_POS);
+
+	SoundManager::GetInstance()->PlayBGM(BGMType::en_ResultBGM);
 }
