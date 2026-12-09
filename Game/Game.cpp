@@ -220,11 +220,13 @@ void Game::OnPointScored(int winner, PointReason reason)
 	/** 加点して、ゲームや試合が決まったか受け取り */
 	const ScoreEvent event = m_scoreManager->AddPoint(winner);
 
-	/** 拍手SE */
-	sound->PlaySE(SEType::en_ApplauseSE);
-
+	/** ライン外のときは、拍手を鳴らさない */
+	if (reason != PointReason::en_Out)
+	{
+		sound->PlaySE(SEType::en_ApplauseSE);
+	}
 	/** ライン外に打ち返したときは、先に「アウト」をいう */
-	if (reason == PointReason::en_Out)
+	else
 	{
 		sound->PlayOut();
 	}
