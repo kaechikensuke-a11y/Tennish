@@ -1,5 +1,16 @@
 #pragma once
 class Character;
+
+/** 尻尾の色の種類 */
+enum class TrailType
+{
+	en_White,	/** 通常ショット、サーブ */
+	en_Green,	/** カーブ */
+	en_Orange,	/** ドライブ */
+	en_Red,		/** ジャストサーブ */
+	en_Blue		/** ドロップ */
+};
+
 class Ball : public IGameObject
 {
 public:
@@ -64,7 +75,7 @@ public:
 	void SetVisible(bool visible) { m_isVisible = visible; }
 
 	/** 尻尾を出す(ボールを打った瞬間に呼ぶ) */
-	void StartTrail();
+	void StartTrail(TrailType type = TrailType::en_White);
 
 	/** 尻尾を即座に消す(ポイントのリセット時など) */
 	void StopTrail();

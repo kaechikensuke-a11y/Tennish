@@ -23,6 +23,17 @@ namespace
 
 	/** 1フレームに出す玉の上限 */
 	constexpr int TRAIL_MAX_EMIT = 20;
+
+	/** 尻尾の色(TrailTypeの順) */
+	const Vector4 TRAIL_COLORS[5] =
+	{
+		Vector4(1.0f, 1.0f, 1.0f, 1.0f),	/** 白 */
+		Vector4(0.2f, 1.0f, 0.2f, 1.0f),	/** 緑 */
+		Vector4(1.0f, 0.5f, 0.0f, 1.0f),	/** オレンジ */
+		Vector4(1.0f, 0.1f, 0.1f, 1.0f),	/** 赤 */
+		Vector4(0.0f, 0.0f, 1.0f, 1.0f),	/** 青 */
+	};
+
 }
 
 Ball::~Ball()
@@ -30,11 +41,14 @@ Ball::~Ball()
 	StopTrail();
 }
 
-void Ball::StartTrail()
+void Ball::StartTrail(TrailType type)
 {
 	/** 前の玉は消さずに、寿命まで残して自然に消えさせる */
 	m_isTrailActive = true;
 	m_trailLastPos = m_ballPosition;
+
+	/** これから出す玉の色を決める */
+	m_trailColor = TRAIL_COLORS[(int)type];
 }
 
 void Ball::StopTrail()

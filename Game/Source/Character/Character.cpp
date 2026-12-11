@@ -56,6 +56,18 @@ namespace
 	/** ショットを打った瞬間の振動の強さ(チャージごとに強さを大きくする) */
 	constexpr float HIT_VIBRATION_POWER[3] = { 0.5f,0.7f,1.0f };
 
+	/** ショットの種類から尻尾の色を決める */
+	TrailType ToTrailType(ShotType shot)
+	{
+		switch (shot)
+		{
+		case ShotType::en_BackSpin: return TrailType::en_Blue;   /** ドロップ */
+		case ShotType::en_TopSpin:  return TrailType::en_Orange; /** ドライブ */
+		case ShotType::en_Curve:    return TrailType::en_Green;  /** カーブ */
+		default:                    return TrailType::en_White;  /** 通常 */
+		}
+	}
+
 }
 
 Character::~Character()
@@ -248,7 +260,7 @@ void Character::UpdateServe(const Intent& intent)
 			m_ball->SetVelocity(vel);
 			m_ball->SetLastHitPlayer(this);
 			m_ball->SetServe(true);
-			m_ball->StartTrail();
+			m_ball->StartTrail(isJust ? TrailType::en_Red : TrailType::en_White);
 
 			/** サーブを打つ音 */
 			SoundManager::GetInstance()->PlaySE(SEType::en_ShotSE);
@@ -411,7 +423,7 @@ void Character::UpdateRally(const Intent& intent)
 	m_ball->SetLastHitPlayer(this);
 	m_ball->SetServe(false);
 	m_ball->SetShotEffect(sp.curveAccel, sp.gravityScale, sp.bounceScale);
-	m_ball->StartTrail();
+	m_ball->StartTrail(ToTrailType(intent.shot));
 
 	SoundManager::GetInstance()->PlaySE(SEType::en_ShotSE);
 
