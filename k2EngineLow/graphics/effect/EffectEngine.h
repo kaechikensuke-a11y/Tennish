@@ -100,6 +100,29 @@ namespace nsK2EngineLow {
 		/// エフェクトをロード。
 		/// </summary>
 		Effekseer::EffectRef LoadEffect(const int number);
+
+		/** エンジンに独自のものを追加 */
+		/** エフェクトの色を変える */
+		void SetEffectColor(int handle, int r, int g, int b, int a = 255)
+		{
+			m_manager->SetAllColor
+			(
+				handle, Effekseer::Color((uint8_t)r, (uint8_t)g, (uint8_t)b, (uint8_t)a)
+			);
+		}
+
+		/** 新しい粒を出すのをやめる */
+		void StopRootEffect(int handle)
+		{
+			m_manager->StopRoot(handle);
+		}
+
+		/** エフェクトの進行を止める */
+		void SetEffectPaused(int handle, bool paused)
+		{
+			m_manager->SetPaused(handle, paused);
+		}
+
 		/// <summary>
 		/// 更新
 		/// </summary>
