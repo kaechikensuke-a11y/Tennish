@@ -23,6 +23,11 @@ bool EffectManager::Start()
 		(int)EffectType::en_ChargeThird,
 		u"Assets/Effect/ChargeFarst/ChargeThird.efk"
 	);
+	EffectEngine::GetInstance()->ResistEffect
+	(
+		(int)EffectType::en_BallEffect,
+		u"Assets/Effect/BallEffect/BallEffect.efk"
+	);
 
 	return true;
 }
@@ -66,4 +71,30 @@ void EffectManager::Stop(int handle)
 	}
 
 	EffectEngine::GetInstance()->Stop(handle);
+}
+
+void EffectManager::SetColor(int handle, const Vector4& color)
+{
+	if (handle < 0) return;
+
+	EffectEngine::GetInstance()->SetEffectColor
+	(
+		handle,
+		(int)(color.x * 255.0f),
+		(int)(color.y * 255.0f),
+		(int)(color.z * 255.0f),
+		(int)(color.w * 255.0f)
+	);
+}
+
+void EffectManager::StopRoot(int handle)
+{
+	if (handle < 0) return;
+	EffectEngine::GetInstance()->StopRootEffect(handle);
+}
+
+void EffectManager::SetPaused(int handle, bool paused)
+{
+	if (handle < 0) return;
+	EffectEngine::GetInstance()->SetEffectPaused(handle, paused);
 }

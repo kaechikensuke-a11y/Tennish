@@ -262,6 +262,7 @@ void Game::StartNextPoint()
 	m_ball->ResetBounceCount();
 	m_ball->SetVelocity(Vector3::Zero);
 	m_ball->SetLastHitPlayer(nullptr);
+	m_ball->StopTrail();
 	m_pointResult = PointResult();
 
 	/** サーバーとレシーバーの位置 */

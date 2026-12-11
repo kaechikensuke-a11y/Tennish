@@ -248,6 +248,7 @@ void Character::UpdateServe(const Intent& intent)
 			m_ball->SetVelocity(vel);
 			m_ball->SetLastHitPlayer(this);
 			m_ball->SetServe(true);
+			m_ball->StartTrail();
 
 			/** サーブを打つ音 */
 			SoundManager::GetInstance()->PlaySE(SEType::en_ShotSE);
@@ -410,6 +411,7 @@ void Character::UpdateRally(const Intent& intent)
 	m_ball->SetLastHitPlayer(this);
 	m_ball->SetServe(false);
 	m_ball->SetShotEffect(sp.curveAccel, sp.gravityScale, sp.bounceScale);
+	m_ball->StartTrail();
 
 	SoundManager::GetInstance()->PlaySE(SEType::en_ShotSE);
 

@@ -4,7 +4,7 @@ class Ball : public IGameObject
 {
 public:
 	Ball() {}
-	~Ball(){}
+	~Ball();
 
 	bool Start();
 	void Update();
@@ -63,6 +63,12 @@ public:
 	/** ボールの表示非表示 */
 	void SetVisible(bool visible) { m_isVisible = visible; }
 
+	/** 尻尾を出す(ボールを打った瞬間に呼ぶ) */
+	void StartTrail();
+
+	/** 尻尾を即座に消す(ポイントのリセット時など) */
+	void StopTrail();
+
 private:
 	/** 最後に打った人 */
 	const Character* m_lastHitPlayer = nullptr;
@@ -103,5 +109,32 @@ private:
 
 	/** ボールのバウンド回数 */
 	uint8_t m_bounceCount = 0;
+
+	/** 尻尾の玉1個ぶんの情報 */
+	struct TrailPuff
+	{
+		int     handle;  // エフェクトのハンドル
+		Vector3 pos;	/** 出した位置 */
+		float   age;     // 出てからの経過時間
+		Vector4 color;   // 出したときの色
+	};
+
+	/** 尻尾の玉を出す */
+	void EmitTrailPuff(const Vector3& pos);
+
+	/** 尻尾の玉を出して、出ている玉を小さく薄くする */
+	void UpdateTrail(float dt);
+
+	std::vector<TrailPuff> m_trailPuffs;
+
+	/** 尻尾を出している最中かどうか(打った瞬間から次のリセットまで) */
+	bool m_isTrailActive = false;
+
+	/** 最後に玉を出した位置 */
+	Vector3 m_trailLastPos = Vector3::Zero;
+
+	/** 今から出す玉の色(次のステップでショットごとに変える) */
+	Vector4 m_trailColor = Vector4(1.0f, 1.0f, 1.0f, 1.0f);
+
 };
 
