@@ -19,8 +19,7 @@ namespace
 
 	constexpr float SERVE_FLIGHT_TIME =    2.0f;/** 打ってから着地までの時間 */
 	constexpr float SERVICE_BOX_X     =  550.0f;/** サービスボックス中央のX */
-	constexpr float AIM_RANGE_X       =  500.0f;/** スティック操作で狙いを決める */
-
+	
 	constexpr float NET_Z = 4000.0f; /** ネットのZ座標 */
 	constexpr float SERVICE_LINE_DIST = 2000.0f; /** ネットからサービスラインまでの距離 */
 
@@ -34,8 +33,10 @@ namespace
 	constexpr float HIT_HEIGHT_LOW  =  220.0f; /** 足元からこの高さ以下なら */
 	constexpr float HIT_HEIGHT_HIGH = 1100.0f; /** 足元からこの高さ以上なら */
 
-	constexpr float SERVE_FLIGHT_TIME_JUST = 2.0f; /** サーブの飛行時間 */
+	constexpr float SERVE_FLIGHT_TIME_JUST = 1.0f; /** サーブの飛行時間 */
 	constexpr float JUST_SERVE_WINDOW       = 0.2f;	/** ジャストサーブになる時間 */
+
+	constexpr float NET_MARGIN = 0.0; /** ネットからこれ以上は近づけない距離 */
 
 	/** チャージ中の移動速度の倍率 */
 	constexpr float CHARGE_SPEED_RATE[3] = { 2.0f / 3.0f,1.0f / 2.0f,1.0f / 3.0f };
@@ -55,6 +56,18 @@ namespace
 
 	/** ショットを打った瞬間の振動の強さ(チャージごとに強さを大きくする) */
 	constexpr float HIT_VIBRATION_POWER[3] = { 0.5f,0.7f,1.0f };
+
+	/** ショットの種類から尻尾の色を決める */
+	TrailType ToTrailType(ShotType shot)
+	{
+		switch (shot)
+		{
+		case ShotType::en_BackSpin: return TrailType::en_Blue;   /** ドロップ */
+		case ShotType::en_TopSpin:  return TrailType::en_Orange; /** ドライブ */
+		case ShotType::en_Curve:    return TrailType::en_Green;  /** カーブ */
+		default:                    return TrailType::en_White;  /** 通常 */
+		}
+	}
 
 }
 
@@ -152,6 +165,18 @@ void Character::Update()
 		}
 	}
 
+	/** 相手のコートには入れないようにする */
+	if (m_serveDirZ > 0.0f)
+	{
+		const float limitZ = NET_Z - NET_MARGIN;
+		if (m_position.z > limitZ) m_position.z = limitZ;
+	}
+	else
+	{
+		const float limitZ = NET_Z + NET_MARGIN;
+		if (m_position.z < limitZ) m_position.z = limitZ;
+	}
+
 	/** 高さは常に固定 */
 	m_position.y = PLAYER_POSITION_Y;
 
@@ -239,7 +264,7 @@ void Character::UpdateServe(const Intent& intent)
 
 			/** 着地地点を決める */
 			Vector3 target;
-			target.x = diagonal * SERVICE_BOX_X + intent.moveX * AIM_RANGE_X; /** 対角線ボックス中央+スティックで微調整 */
+			target.x = diagonal * SERVICE_BOX_X; /** 対角線ボックス中央 */
 			target.y = CourtConst::GROUND_Y; /** 地面に着地させる */
 			target.z = NET_Z + m_serveDirZ * (SERVICE_LINE_DIST * 0.6f); /** ネットから相手側へ */
 			
@@ -248,7 +273,7 @@ void Character::UpdateServe(const Intent& intent)
 			m_ball->SetVelocity(vel);
 			m_ball->SetLastHitPlayer(this);
 			m_ball->SetServe(true);
-			m_ball->StartTrail();
+			m_ball->StartTrail(isJust ? TrailType::en_Red : TrailType::en_White);
 
 			/** サーブを打つ音 */
 			SoundManager::GetInstance()->PlaySE(SEType::en_ShotSE);
@@ -411,7 +436,7 @@ void Character::UpdateRally(const Intent& intent)
 	m_ball->SetLastHitPlayer(this);
 	m_ball->SetServe(false);
 	m_ball->SetShotEffect(sp.curveAccel, sp.gravityScale, sp.bounceScale);
-	m_ball->StartTrail();
+	m_ball->StartTrail(ToTrailType(intent.shot));
 
 	SoundManager::GetInstance()->PlaySE(SEType::en_ShotSE);
 
