@@ -65,6 +65,20 @@ public:
 	/** 直前のゲームに勝った人 */
 	int GetLastGameWinner() const { return m_lastGameWinner; }
 
+	/** 次にこの人が１点取ると、ゲームが決まるか */
+	bool IsGamePoint(int player) const
+	{
+		const int mine  = m_points[player];
+		const int other = m_points[1 - player];
+		return (mine >= 3) && (mine - other >= 1);
+	}
+
+	/** 次にこの人が１点取ると、試合が決まるか */
+	bool IsMatchPoint(int player) const
+	{
+		return IsGamePoint(player) && (m_games[player] + 1 >= m_settings.gamesToWin);
+	}
+
 	/** 表示用の状態を返す */
 	PointView GetPointView(int player) const;
 

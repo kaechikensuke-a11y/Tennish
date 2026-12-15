@@ -32,6 +32,8 @@ bool SoundManager::Start()
 	m_se->Register((int)SEType::en_SelectSE, "Assets/Sound/SE/SelectSE.wav");
 	m_se->Register((int)SEType::en_FinishSE, "Assets/Sound/SE/FinishSE.wav");
 	m_se->Register((int)SEType::en_ApplauseSE, "Assets/Sound/SE/ApplauseSE.wav");
+	m_se->Register((int)SEType::en_BallBoundSE, "Assets/Sound/SE/BoundBallSE.wav");
+	m_se->Register((int)SEType::en_ServeAceSE, "Assets/Sound/SE/ServeAceSE.wav");
 
 	/* BGMを登録する
 	 * SEtypeの一番後ろから番号を登録する
@@ -55,6 +57,7 @@ bool SoundManager::Start()
 	m_voice->Register(ToVoiceNo(VoiceType::en_GamePoint), "Assets/Sound/Voice/gamePoint.wav");
 	m_voice->Register(ToVoiceNo(VoiceType::en_MatchPoint),"Assets/Sound/Voice/matchPoint.wav");
 	m_voice->Register(ToVoiceNo(VoiceType::en_Finish),    "Assets/Sound/Voice/finish.wav");
+	m_voice->Register(ToVoiceNo(VoiceType::en_Cheers),    "Assets/Sound/Voice/Cheers.wav");
 
 	return true;
 }
@@ -193,4 +196,21 @@ void SoundManager::PlayTime()
 void SoundManager::PlayPlay()
 {
 	PlayVoiceList({ VoiceType::en_Play }, VoiceMode::en_Interrupt);
+}
+
+void SoundManager::PlayGamePoint()
+{
+	PlayVoiceList({ VoiceType::en_GamePoint }, VoiceMode::en_Queue);
+}
+
+void SoundManager::PlayMatchPoint()
+{
+	PlayVoiceList({ VoiceType::en_MatchPoint }, VoiceMode::en_Queue);
+}
+
+void SoundManager::PlayAdvPoint(bool isServer, bool isMatchPoint)
+{
+	const VoiceType point = isMatchPoint ? VoiceType::en_MatchPoint : VoiceType::en_GamePoint;
+	const VoiceType who = isServer ? VoiceType::en_Server : VoiceType::en_Receiver;
+	PlayVoiceList({ point, who }, VoiceMode::en_Queue);
 }

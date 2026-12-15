@@ -3,6 +3,7 @@
 #include "Source/Court/CourtConst.h"
 #include "Scene/Pause/PauseState.h"
 #include "Effect/EffectManager.h"
+#include "SoundManager/SoundManager.h"
 
 namespace
 {
@@ -186,6 +187,8 @@ void Ball::Update()
 		/** 地面でバウンドさせる */
 		if (m_ballPosition.y < CourtConst::GROUND_Y)
 		{
+			SoundManager::GetInstance()->PlaySE(SEType::en_BallBoundSE);
+
 			m_ballPosition.y = CourtConst::GROUND_Y;
 
 			m_ballSpeed.y *= -BOUNCE * m_bounceScale;

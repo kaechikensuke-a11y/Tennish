@@ -221,14 +221,19 @@ void Game::OnPointScored(int winner, PointReason reason)
 	const ScoreEvent event = m_scoreManager->AddPoint(winner);
 
 	/** ライン外のときは、拍手を鳴らさない */
-	if (reason != PointReason::en_Out)
+	if (reason == PointReason::en_Out)
 	{
-		sound->PlaySE(SEType::en_ApplauseSE);
+		sound->PlayOut();
+	}
+	else if (event == ScoreEvent::en_Game || event == ScoreEvent::en_Match)
+	{
+		/** ゲームや試合が決まったときは、拍手ではなく歓声 */
+		sound->PlayVoice(VoiceType::en_Cheers);
 	}
 	/** ライン外に打ち返したときは、先に「アウト」をいう */
 	else
 	{
-		sound->PlayOut();
+		sound->PlaySE(SEType::en_ApplauseSE);
 	}
 
 	switch (event)
@@ -238,7 +243,36 @@ void Game::OnPointScored(int winner, PointReason reason)
 			/** サーバー側の得点を先に言う */
 			const int server = m_scoreManager->GetServer();
 			const int receiver = 1 - server;
-			sound->PlayScoreCall(m_scoreManager->GetPointView(server), m_scoreManager->GetPointView(receiver));
+			const PointView sv = m_scoreManager->GetPointView(server);
+			const PointView rv = m_scoreManager->GetPointView(receiver);
+			/** 次の1点でゲームが決まる側を探す(いなければ -1) */
+			int pointSide = -1;
+			for (int p = 0; p < 2; p++)
+			{
+				if (m_scoreManager->IsGamePoint(p)) pointSide = p;
+			}
+
+			if (pointSide < 0)
+			{
+				/** どちらもゲームポイントではない: 得点コールだけ */
+				sound->PlayScoreCall(sv, rv);
+				break;
+			}
+
+			const bool matchPoint = m_scoreManager->IsMatchPoint(pointSide);
+
+			if (sv == PointView::en_Adv || rv == PointView::en_Adv)
+			{
+				/** アドバンテージは「Adv」ではなく「ゲームポイント(マッチポイント)・○○」と言う */
+				sound->PlayAdvPoint(pointSide == server, matchPoint);
+			}
+			else
+			{
+				/** 40-0 など: 得点コールのあとに続ける */
+				sound->PlayScoreCall(sv, rv);
+				if (matchPoint) sound->PlayMatchPoint();
+				else            sound->PlayGamePoint();
+			}
 			break;
 		}
 		case ScoreEvent::en_Game:
