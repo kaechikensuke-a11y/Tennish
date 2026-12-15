@@ -175,18 +175,22 @@ void Character::Update()
 		}
 	}
 
-	/** 相手のコートには入れないようにする */
-	if (m_serveDirZ > 0.0f)
+	if (!m_isModelTarget)
 	{
-		const float limitZ = NET_Z - NET_MARGIN;
-		if (m_position.z > limitZ) m_position.z = limitZ;
-	}
-	else
-	{
-		const float limitZ = NET_Z + NET_MARGIN;
-		if (m_position.z < limitZ) m_position.z = limitZ;
-	}
 
+		/** 相手のコートには入れないようにする */
+		if (m_serveDirZ > 0.0f)
+		{
+			const float limitZ = NET_Z - NET_MARGIN;
+			if (m_position.z > limitZ) m_position.z = limitZ;
+		}
+		else
+		{
+			const float limitZ = NET_Z + NET_MARGIN;
+			if (m_position.z < limitZ) m_position.z = limitZ;
+		}
+
+	}
 	/** 高さは常に固定 */
 	m_position.y = PLAYER_POSITION_Y;
 
