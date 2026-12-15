@@ -8,6 +8,7 @@ enum class EffectType
 	en_ChargeSecond,
 	en_ChargeThird,
 	en_BallEffect,
+	en_ServeEffect,
 	en_Num
 };
 class EffectManager : public IGameObject
