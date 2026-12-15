@@ -35,6 +35,9 @@ namespace
 		Vector4(0.0f, 0.0f, 1.0f, 1.0f),	/** 青 */
 	};
 
+	/** これより遅いバウンドは、跳ねずに止まったとみなす */
+	constexpr float BOUNCE_STOP_SPEED = 100.0f;
+
 }
 
 Ball::~Ball()
@@ -187,14 +190,23 @@ void Ball::Update()
 		/** 地面でバウンドさせる */
 		if (m_ballPosition.y < CourtConst::GROUND_Y)
 		{
-			SoundManager::GetInstance()->PlaySE(SEType::en_BallBoundSE);
-
 			m_ballPosition.y = CourtConst::GROUND_Y;
 
-			m_ballSpeed.y *= -BOUNCE * m_bounceScale;
-			m_ballSpeed.x *= m_bounceScale;
-			m_ballSpeed.z *= m_bounceScale;
+			const float newSpeedY = -m_ballSpeed.y * BOUNCE * m_bounceScale;
 
+			if (newSpeedY < BOUNCE_STOP_SPEED)
+			{
+				m_ballSpeed.y  = 0.0f;
+				m_ballSpeed.x *= 0.98f;
+				m_ballSpeed.z *= 0.98f;
+			}
+			else
+			{
+				SoundManager::GetInstance()->PlaySE(SEType::en_BallBoundSE);
+				m_ballSpeed.y = newSpeedY;
+				m_ballSpeed.x *= m_bounceScale;
+				m_ballSpeed.z *= m_bounceScale;
+			}
 			/** 着地したらショットの効果は終わり */
 			m_curveAccelX = 0.0f;
 			m_gravityScale = 1.0f;
