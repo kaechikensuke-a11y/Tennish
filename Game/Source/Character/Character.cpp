@@ -57,6 +57,11 @@ namespace
 	/** ショットを打った瞬間の振動の強さ(チャージごとに強さを大きくする) */
 	constexpr float HIT_VIBRATION_POWER[3] = { 0.5f,0.7f,1.0f };
 
+	/** サーバーの目印の大きさと、足元からの高さ */
+	constexpr float SERVER_EFFECT_SCALE  = 50.0f;
+	constexpr float SERVER_EFFECT_HEIGHT =   800.0f;
+	constexpr float SERVER_EFFECT_FAR_RATE = 3.0f;
+
 	/** ショットの種類から尻尾の色を決める */
 	TrailType ToTrailType(ShotType shot)
 	{
@@ -76,6 +81,11 @@ Character::~Character()
 	if (m_chargeEffectHandle != -1 && EffectManager::GetInstance() != nullptr)
 	{
 		EffectManager::GetInstance()->Stop(m_chargeEffectHandle);
+	}
+
+	if (m_serverEffectHandle != -1 && EffectManager::GetInstance() != nullptr)
+	{
+		EffectManager::GetInstance()->Stop(m_serverEffectHandle);
 	}
 }
 
@@ -201,6 +211,9 @@ void Character::Update()
 
 	/** サーブ */
 	UpdateServe(intent);
+
+	/** サーバーのエフェクト */
+	UpdateServerEffect();
 
 	/** ラリー(打ち返し) */
 	UpdateRally(intent);
@@ -514,6 +527,39 @@ void Character::UpdateChargeEffect(const Intent& intent)
 
 	/** キャラが動いても、足元についてくるようにする */
 	effectManager->Move(m_chargeEffectHandle, m_position, CHARGE_EFFECT_SCALE[level]);
+}
+
+void Character::UpdateServerEffect()
+{
+	EffectManager* effectManager = EffectManager::GetInstance();
+	if (effectManager == nullptr) return;
+
+	/** 構えている間だけ出す(トスを上げたら消す) */
+	const bool show = (m_serveState == ServeState::en_Ready);
+
+	if (!show)
+	{
+		if (m_serverEffectHandle != -1)
+		{
+			effectManager->Stop(m_serverEffectHandle);
+			m_serverEffectHandle = -1;
+		}
+		return;
+	}
+
+	/** 奥側は遠くて小さく見えるので、大きくする */
+	const float scale = (m_serveDirZ < 0.0f) ? SERVER_EFFECT_SCALE * SERVER_EFFECT_FAR_RATE	: SERVER_EFFECT_SCALE;
+
+	const Vector3 pos = m_position + Vector3(0.0f, SERVER_EFFECT_HEIGHT, 0.0f);
+
+	if (m_serverEffectHandle == -1)
+	{
+		m_serverEffectHandle = effectManager->Play(EffectType::	en_ServeEffect, pos, scale);
+	}
+	else
+	{
+		effectManager->Move(m_serverEffectHandle, pos,scale);
+	}
 }
 
 void Character::Render(RenderContext& rc)

@@ -153,6 +153,12 @@ private:
 	/** チャージ中のエフェクトと振動を更新する */
 	void UpdateChargeEffect(const Intent& intent);
 
+	/** サーバーの目印エフェクトを出し消しする */
+	void UpdateServerEffect();
+
+	/** 出しているサーバー目印のハンドル */
+	int m_serverEffectHandle = -1;
+
 	/** 出しているチャージエフェクトのハンドル */
 	int m_chargeEffectHandle = -1;
 

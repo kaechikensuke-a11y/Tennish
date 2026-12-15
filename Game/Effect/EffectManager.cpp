@@ -28,6 +28,11 @@ bool EffectManager::Start()
 		(int)EffectType::en_BallEffect,
 		u"Assets/Effect/BallEffect/BallEffect.efk"
 	);
+	EffectEngine::GetInstance()->ResistEffect
+	(
+		(int)EffectType::en_ServeEffect,
+		u"Assets/Effect/ServerEffect/ServeEffect.efk"
+	);
 
 	return true;
 }
