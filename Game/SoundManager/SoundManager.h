@@ -13,6 +13,8 @@ enum class SEType
 	en_SelectSE,
 	en_FinishSE,
 	en_ApplauseSE,
+	en_BallBoundSE,
+	en_ServeAceSE,
 	en_NumSE
 };
 
@@ -42,6 +44,7 @@ enum class VoiceType
 	en_GamePoint,
 	en_MatchPoint,
 	en_Finish,
+	en_Cheers,
 	en_Num
 };
 
@@ -83,6 +86,9 @@ public:
 	void PlayFinish();   /**         試合終了         */
 	void PlayTime();     /**    ポーズを開いたとき    */
 	void PlayPlay();     /**   ポーズから戻ったとき   */
+	void PlayGamePoint();
+	void PlayMatchPoint();
+	void PlayAdvPoint(bool isServer, bool isMatchPoint);
 
 	void StopVoice();
 

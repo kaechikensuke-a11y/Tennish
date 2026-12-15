@@ -276,8 +276,14 @@ void Character::UpdateServe(const Intent& intent)
 			m_ball->StartTrail(isJust ? TrailType::en_Red : TrailType::en_White);
 
 			/** サーブを打つ音 */
-			SoundManager::GetInstance()->PlaySE(SEType::en_ShotSE);
-
+			if (isJust)
+			{
+				SoundManager::GetInstance()->PlaySE(SEType::en_ServeAceSE);
+			}
+			else
+			{
+				SoundManager::GetInstance()->PlaySE(SEType::en_ShotSE);
+			}
 			/** プレイヤーのサーブなら振動させる(設定がOFFなら中で無視される) */
 			if (IsVibrateOnHit())
 			{
