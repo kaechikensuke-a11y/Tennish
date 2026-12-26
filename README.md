@@ -159,19 +159,16 @@ A/B/X/Yいずれかのボタンを長押しすると段階ごとにチャージ�
   <tr>
     <td align="center">
       <img width="200" height="200" alt="Shot" src="https://github.com/user-attachments/assets/f9b5781b-2514-41a4-a4a6-0a9862d11d83" />
-
       <br>
       <b>通常ショット</b>
     </td>
     <td align="center">
      <img width="200" height="200" alt="Curve" src="https://github.com/user-attachments/assets/46ea0e1e-702a-420c-b356-292500741a95" />
-
       <br>
       <b>カーブショット</b>
     </td>
     <td align="center">
      <img width="200" height="200" alt="Drive" src="https://github.com/user-attachments/assets/39dfe204-5968-4813-9ce4-48ab988d28ee" />
-
       <br>
       <b>ドライブショット</b>
     </td>
