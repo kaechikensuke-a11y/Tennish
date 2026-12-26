@@ -143,7 +143,8 @@ A/B/X/Yいずれかのボタンを長押しすると段階ごとにチャージ�
 先に２セット先取することで勝利になります。
 </h2>
 <div align="center">
-    <img src="sprite/PlayMovie.png" width="700">
+    <img width="1245" height="916" alt="PlayMovie" src="https://github.com/user-attachments/assets/381d1413-4548-427e-b327-a71f7bd1efcd" />
+
 </div>
 
 <h1>ゲームの特徴</h1>
@@ -157,22 +158,25 @@ A/B/X/Yいずれかのボタンを長押しすると段階ごとにチャージ�
 <table>
   <tr>
     <td align="center">
-      <img src="sprite/Shot.png" width="200" height="200">
+      <img width="200" height="200" alt="Shot" src="https://github.com/user-attachments/assets/f9b5781b-2514-41a4-a4a6-0a9862d11d83" />
+
       <br>
       <b>通常ショット</b>
     </td>
     <td align="center">
-      <img src="sprite/Curve.png" width="200" height="200">
+     <img width="200" height="200" alt="Curve" src="https://github.com/user-attachments/assets/46ea0e1e-702a-420c-b356-292500741a95" />
+
       <br>
       <b>カーブショット</b>
     </td>
     <td align="center">
-      <img src="sprite/Drive.png" width="200" height="200">
+     <img width="200" height="200" alt="Drive" src="https://github.com/user-attachments/assets/39dfe204-5968-4813-9ce4-48ab988d28ee" />
+
       <br>
       <b>ドライブショット</b>
     </td>
     <td align="center">
-      <img src="sprite/Drop.png" width="200" height="200">
+     <img width="200" height="200" alt="Drop" src="https://github.com/user-attachments/assets/c321a8a2-6afb-4a44-917b-0b3c10bdd5e1" />
       <br>
       <b>ドロップショット</b>
     </td>
@@ -185,17 +189,17 @@ A/B/X/Yいずれかのボタンを長押しすると段階ごとにチャージ�
 <table>
   <tr>
     <td align="center">
-      <img src="sprite/FirstLevel.png" width="200" height="200">
+     <img width="200" height="200" alt="FirstLevel" src="https://github.com/user-attachments/assets/73bcede2-72d6-4d35-a1e1-f1dcd9e9d0d2" />
       <br>
       <b>レベル1</b>
     </td>
     <td align="center">
-      <img src="sprite/SecondLevel.png" width="200" height="200">
+     <img width="200" height="200" alt="SecondLevel" src="https://github.com/user-attachments/assets/7a2bfc17-8ae7-4b12-b65e-bae4b8740ec3" />
       <br>
       <b>レベル2</b>
     </td>
     <td align="center">
-      <img src="sprite/ThirdLevel.png" width="200" height="200">
+    <img width="200" height="200" alt="ThirdLevel" src="https://github.com/user-attachments/assets/14c0421e-dc1a-4e1c-80bf-76a8326fdbda" />
       <br>
       <b>レベル3</b>
     </td>
