@@ -1,4 +1,4 @@
-<img width="2254" height="1156" alt="Tennish" src="https://github.com/user-attachments/assets/14dd0cc5-b0d2-46e6-9afa-0a86f43dbf0d" />
+<img width="700" alt="Tennish" src="https://github.com/user-attachments/assets/14dd0cc5-b0d2-46e6-9afa-0a86f43dbf0d" />
 <h1> Tennish</h1>
 
 <link rel="stylesheet" href="style.css">
