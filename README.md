@@ -52,8 +52,8 @@
 相手が返せない場所へボールを打ち込んでポイントを取ります。**2セット先取で勝利**です。
 
 <div align="center">
-  <img src="sprite/PlayMovie.png" width="700" alt="プレイ画面">
-  <br><br>
+  <img width="700" alt="PlayMovie" src="https://github.com/user-attachments/assets/14dd0cc5-b0d2-46e6-9afa-0a86f43dbf0d">
+</div>
   <img src="sprite/Controller.png" width="600" alt="コントローラーの操作図">
 </div>
 
