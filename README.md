@@ -160,19 +160,19 @@
   <tr>
     <td align="center">
 <div align="center">
- <img width="227" height="243" alt="FirstLevel" src="https://github.com/user-attachments/assets/9a07a67c-609e-49fe-89c0-4b66aef4ff02" />
+ <img width="230" height="250" alt="FirstLevel" src="https://github.com/user-attachments/assets/9a07a67c-609e-49fe-89c0-4b66aef4ff02" />
 
 </div>
     </td>
     <td align="center">
 <div align="center">
-  <img width="207" height="239" alt="SecondLevel" src="https://github.com/user-attachments/assets/3422907b-913b-439d-bcc4-f7f08fa65ef9" />
+  <img width="230" height="250" alt="SecondLevel" src="https://github.com/user-attachments/assets/3422907b-913b-439d-bcc4-f7f08fa65ef9" />
 
 </div>
     </td>
     <td align="center">
 <div align="center">
-<img width="261" height="293" alt="ThirdLevel" src="https://github.com/user-attachments/assets/c88b1335-069b-4b5b-8a70-8367fb03c269" />
+<img width="230" height="250" alt="ThirdLevel" src="https://github.com/user-attachments/assets/c88b1335-069b-4b5b-8a70-8367fb03c269" />
 
 </div>
     </td>
