@@ -52,9 +52,11 @@
 相手が返せない場所へボールを打ち込んでポイントを取ります。**2セット先取で勝利**です。
 
 <div align="center">
-  <img width="700" alt="PlayMovie" src="https://github.com/user-attachments/assets/14dd0cc5-b0d2-46e6-9afa-0a86f43dbf0d">
+  <img width="700" alt="プレイ画面" src="sprite/PlayMovie.png">
 </div>
-  <img src="sprite/Controller.png" width="600" alt="コントローラーの操作図">
+
+<div align="center">
+  <img width="600" alt="コントローラーの操作図" src="sprite/Controller.png">
 </div>
 
 | 操作 | ボタン |
@@ -70,20 +72,57 @@
 <a id="shots"></a>
 ## こだわり① 4種類のショット
 
-| 通常（B） | ドロップ（A） |
-|:--:|:--:|
-| <img src="movie/Shot.gif" width="320" alt="通常ショット"> | <img src="movie/Drop.gif" width="320" alt="ドロップショット"> |
-| 基準となるショット。倒した側へわずかに曲がる | 遅いが手前に落ち、あまり跳ねない |
-| **カーブ（X）** | **ドライブ（Y）** |
-| <img src="movie/Curve.gif" width="320" alt="カーブショット"> | <img src="movie/Drive.gif" width="320" alt="ドライブショット"> |
-| 大きく曲がる（Lv.1で通常の2倍の曲がり幅） | 速いが、左右に狙える幅は通常の約6割 |
+<table align="center">
+  <tr>
+    <td align="center">通常（B）</td>
+    <td align="center">ドロップ（A）</td>
+  </tr>
+  <tr>
+    <td align="center">
+<div align="center">
+  <img width="320" alt="通常ショット" src="movie/Shot.gif">
+</div>
+    </td>
+    <td align="center">
+<div align="center">
+  <img width="320" alt="ドロップショット" src="movie/Drop.gif">
+</div>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">基準となるショット。倒した側へわずかに曲がる</td>
+    <td align="center">遅いが手前に落ち、あまり跳ねない</td>
+  </tr>
+  <tr>
+    <td align="center"><b>カーブ（X）</b></td>
+    <td align="center"><b>ドライブ（Y）</b></td>
+  </tr>
+  <tr>
+    <td align="center">
+<div align="center">
+  <img width="320" alt="カーブショット" src="movie/Curve.gif">
+</div>
+    </td>
+    <td align="center">
+<div align="center">
+  <img width="320" alt="ドライブショット" src="movie/Drive.gif">
+</div>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">大きく曲がる（Lv.1で通常の2倍の曲がり幅）</td>
+    <td align="center">速いが、左右に狙える幅は通常の約6割</td>
+  </tr>
+</table>
 
 ### なぜ実装したか
 - ショットが1種類だと、打ち合いが単調になると考えた
 - 相手の位置を見て打ち方を選ぶ駆け引きを作りたかった
 
 ### どう実装したか
-<div align="center"><img src="sprite/ShotFlow.png" width="600" alt="ショット処理の流れ図"></div>
+<div align="center">
+  <img width="600" alt="ショット処理の流れ図" src="sprite/ShotFlow.png">
+</div>
 
 - 押されたボタンでショットの種類を決定する
 - 飛行時間・着地の深さ・跳ね返り・重力・左右の幅を「表」にまとめ、種類とチャージ段階で値を選ぶ
@@ -105,19 +144,60 @@
 | カーブ | 曲がり幅が1.5倍になる |
 | ドライブ | 飛行時間が20%短くなり、跳ね返りが強くなる |
 
-<div align="center"><img src="sprite/Charge.gif" width="480" alt="レベル1から3まで溜まる様子"></div>
+<div align="center">
+  <img width="480" alt="レベル1から3まで溜まる様子" src="sprite/Charge.gif">
+</div>
 
-| Lv.1（白） | Lv.2（青） | Lv.3（オレンジ） |
-|:--:|:--:|:--:|
-| <img src="sprite/FirstLevel.png" width="200" alt="レベル1のエフェクト"> | <img src="sprite/SecondLevel.png" width="200" alt="レベル2のエフェクト"> | <img src="sprite/ThirdLevel.png" width="200" alt="レベル3のエフェクト"> |
-| <img src="sprite/Charge1.gif" width="260" alt="レベル1のショット"> | <img src="sprite/Charge2.gif" width="260" alt="レベル2のショット"> | <img src="sprite/Charge3.gif" width="260" alt="レベル3のショット"> |
+<table align="center">
+  <tr>
+    <td align="center">Lv.1（白）</td>
+    <td align="center">Lv.2（青）</td>
+    <td align="center">Lv.3（オレンジ）</td>
+  </tr>
+  <tr>
+    <td align="center">
+<div align="center">
+  <img width="200" alt="レベル1のエフェクト" src="sprite/FirstLevel.png">
+</div>
+    </td>
+    <td align="center">
+<div align="center">
+  <img width="200" alt="レベル2のエフェクト" src="sprite/SecondLevel.png">
+</div>
+    </td>
+    <td align="center">
+<div align="center">
+  <img width="200" alt="レベル3のエフェクト" src="sprite/ThirdLevel.png">
+</div>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+<div align="center">
+  <img width="260" alt="レベル1のショット" src="sprite/Charge1.gif">
+</div>
+    </td>
+    <td align="center">
+<div align="center">
+  <img width="260" alt="レベル2のショット" src="sprite/Charge2.gif">
+</div>
+    </td>
+    <td align="center">
+<div align="center">
+  <img width="260" alt="レベル3のショット" src="sprite/Charge3.gif">
+</div>
+    </td>
+  </tr>
+</table>
 
 ### なぜ実装したか
 - タイミングよく打つだけでは、攻めに出る場面を作りにくいと感じた
 - 「早く打ち返す」か「溜めて強く打つ」かを選ぶ駆け引きを作りたかった
 
 ### どう実装したか
-<div align="center"><img src="sprite/ChargeFlow.png" width="600" alt="チャージ処理の流れ図"></div>
+<div align="center">
+  <img width="600" alt="チャージ処理の流れ図" src="sprite/ChargeFlow.png">
+</div>
 
 - 長押しした時間に応じて段階を上げ、色で知らせる
 - ボタンを離した瞬間に打ち返し、段階に応じた値を表から選ぶ
@@ -132,7 +212,9 @@
 - ボールが落ちる前に、CPUが落下地点へ動き出せるようにするため
 
 ### どう実装したか
-<div align="center"><img src="sprite/Predict.png" width="600" alt="着地点予測の図"></div>
+<div align="center">
+  <img width="600" alt="着地点予測の図" src="sprite/Predict.png">
+</div>
 
 - ボールの高さ・縦の速度・重力から、着地までの時間を計算する
 - その時間と横方向の速度・カーブの加速度から、落下地点を求める
