@@ -80,12 +80,13 @@
   <tr>
     <td align="center">
 <div align="center">
-  <img width="320" alt="通常ショット" src="movie/Shot.gif">
+<img width="360" height="299" alt="Shot" src="https://github.com/user-attachments/assets/33678ed4-3780-4089-bf86-c51af14de894" />
 </div>
     </td>
     <td align="center">
 <div align="center">
-  <img width="320" alt="ドロップショット" src="movie/Drop.gif">
+  <img width="360" height="300" alt="Drop" src="https://github.com/user-attachments/assets/3e3f17a5-0701-4e0e-b927-a7fc9d086a26" />
+
 </div>
     </td>
   </tr>
@@ -100,12 +101,14 @@
   <tr>
     <td align="center">
 <div align="center">
-  <img width="320" alt="カーブショット" src="movie/Curve.gif">
+<img width="360" height="300" alt="Curve" src="https://github.com/user-attachments/assets/d64c3215-95c0-4629-81f0-3a80cdae79ec" />
+
 </div>
     </td>
     <td align="center">
 <div align="center">
-  <img width="320" alt="ドライブショット" src="movie/Drive.gif">
+  <img width="360" height="299" alt="Drive" src="https://github.com/user-attachments/assets/6ff25f7f-1af4-4b76-9ed5-e34a95ad7620" />
+
 </div>
     </td>
   </tr>
@@ -121,7 +124,7 @@
 
 ### どう実装したか
 <div align="center">
-  <img width="600" alt="ショット処理の流れ図" src="sprite/ShotFlow.png">
+ <img width="1200" height="676" alt="ShotFlow" src="https://github.com/user-attachments/assets/3fa5cbf8-51e9-4b6e-bff6-bed448d629b2" />
 </div>
 
 - 押されたボタンでショットの種類を決定する
@@ -157,17 +160,20 @@
   <tr>
     <td align="center">
 <div align="center">
-  <img width="200" alt="レベル1のエフェクト" src="sprite/FirstLevel.png">
+ <img width="227" height="243" alt="FirstLevel" src="https://github.com/user-attachments/assets/9a07a67c-609e-49fe-89c0-4b66aef4ff02" />
+
 </div>
     </td>
     <td align="center">
 <div align="center">
-  <img width="200" alt="レベル2のエフェクト" src="sprite/SecondLevel.png">
+  <img width="207" height="239" alt="SecondLevel" src="https://github.com/user-attachments/assets/3422907b-913b-439d-bcc4-f7f08fa65ef9" />
+
 </div>
     </td>
     <td align="center">
 <div align="center">
-  <img width="200" alt="レベル3のエフェクト" src="sprite/ThirdLevel.png">
+<img width="261" height="293" alt="ThirdLevel" src="https://github.com/user-attachments/assets/c88b1335-069b-4b5b-8a70-8367fb03c269" />
+
 </div>
     </td>
   </tr>
@@ -196,7 +202,8 @@
 
 ### どう実装したか
 <div align="center">
-  <img width="600" alt="チャージ処理の流れ図" src="sprite/ChargeFlow.png">
+<img width="1507" height="844" alt="ChargeFlow" src="https://github.com/user-attachments/assets/c7d0fc6e-8936-4d6d-a8dc-d8e494c194c9" />
+
 </div>
 
 - 長押しした時間に応じて段階を上げ、色で知らせる
@@ -213,7 +220,8 @@
 
 ### どう実装したか
 <div align="center">
-  <img width="600" alt="着地点予測の図" src="sprite/Predict.png">
+  <img width="1508" height="847" alt="Predict" src="https://github.com/user-attachments/assets/196aa5e3-f6a9-4f3f-ae20-b438de9812f9" />
+
 </div>
 
 - ボールの高さ・縦の速度・重力から、着地までの時間を計算する
